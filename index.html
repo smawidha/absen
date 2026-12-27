@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SI Absensi</title>
+  <style>
+    html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+    iframe { border: 0; width: 100%; height: 100%; display: block; }
+    p { padding: 24px; }
+  </style>
+</head>
+<body>
+  <script>
+    // GANTI dengan link deployment aplikasi absensi Anda (yang berakhiran /exec)
+    var LINK_APLIKASI = 'https://script.google.com/macros/s/AKfycbzj99Q8RfCfN1hVvcPlZGKTTlvEwXVbdg0y5deMlfFBoxjGNY3zIhhrdT3qe7r5iG3L/exec';
+
+    if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(LINK_APLIKASI)) {
+      var f = document.createElement('iframe');
+      f.title = 'SI Absensi';
+      f.allow = 'geolocation *; camera *'; // izin lokasi dan kamera untuk Absen Selfie
+      f.src = LINK_APLIKASI;
+      document.body.appendChild(f);
+    } else {
+      document.body.insertAdjacentHTML('afterbegin', '<p>Link aplikasi belum diisi di file index.html.</p>');
+    }
+  </script>
+</body>
+</html>
